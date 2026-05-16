@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación a mi Graduación - Lesly Rivera</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --dorado: #d4af37;
+            --dorado-brillante: #f2d06b;
+            --azul-oscuro: #0b1628;
+            --blanco-suave: #f8f9fa;
+        }
+
+        body {
+            background-color: #0e1627;
+            color: var(--blanco-suave);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* TARJETA CON DECORACIÓN */
+        .card-invitation {
+            /* Mantenemos el fondo con el degradado y los adornos en las esquinas */
+            background:
+                linear-gradient(
+                    to bottom,
+                    rgba(0, 0, 0, 0.524),
+                    rgba(4, 4, 4, 0.338)),
+                url('https://www.transparentpng.com/download/gold-decoration/elegant-gold-ornamental-frame-element-png-18.png'),
+                url('https://www.transparentpng.com/download/gold-decoration/elegant-gold-ornamental-frame-element-png-18.png');
+
+            background-position:
+                center,
+                top left,
+                bottom right;
+
+            background-size:
+                cover,
+                100px,
+                100px;
+
+            background-repeat:
+                no-repeat,
+                no-repeat,
+                no-repeat;
+
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--dorado);
+            border-radius: 5px;
+            padding: 60px 30px;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+        }
+
+        /* Símbolo Académico (Mismo tamaño y posición) */
+        .academic-logo {
+    width: 140px;
+    margin-bottom: -5px;
+    margin-top: -20px;
+}
+
+        
+        .large-cursive-name {
+            font-family: 'Great Vibes', cursive;
+            color: var(--dorado-brillante);
+            font-size: 3.8rem; 
+            margin-bottom: 5px;
+            line-height: 1;
+        }
+
+        .cursive-name{
+            font-family: 'Great Vibes', cursive;
+            color: var(--blanco-suave);
+            font-size: 3.8rem;
+            margin-bottom: 5px;
+            line-height: 1;
+        }
+
+       
+        .specialty-text {
+            color: var(--blanco-suave);
+            font-weight: 500;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .invitation-honor-text {
+            color: var(--dorado-brillante);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        /* Título de Graduación con efecto dorado metálico (Estilo de la referencia) */
+        .graduation-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 3rem; /* Más grande */
+            text-transform: uppercase;
+            letter-spacing: 8px; /* Espaciado extra */
+            /* Efecto de degradado dorado para simular el oro metálico de la imagen */
+            color: var(--dorado-brillante);
+            background: var(--dorado-brillante);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0; /* Juntamos con la siguiente línea */
+            line-height: 1; /* Ajuste de línea */
+        }
+
+        .university-text {
+            color: white;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 30px;
+        }
+
+        /* Frase célebre (Mismo estilo) */
+        .frase-celebre {
+            
+            font-size: 0.95rem;
+            color: white;
+            margin: 15px 0 25px 0;
+            padding: 0 20px;
+            line-height: 1.6;
+        }
+
+        /* Botón Dorado (Mismo estilo) */
+        .btn-gold {
+            background: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            color: #000 !important;
+            font-weight: 800;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            min-width: 220px;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            font-size: 0.85rem;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.6);
+        }
+
+        /* Divisor Dorado (Mismo estilo) */
+        .divider-gold {
+            width: 60%;
+            height: 2px;
+            background: radial-gradient(circle, var(--dorado) 0%, transparent 100%);
+            margin: 30px auto;
+        }
+
+        /* Etiquetas de Información (Mismo estilo) */
+        .info-label {
+            color: var(--dorado-brillante);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.75rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* Cursiva final (Mismo estilo) */
+        .cursive {
+            font-family: 'Great Vibes', cursive;
+            color: var(--dorado-brillante);
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px){
+
+    .card-invitation{
+        padding: 40px 20px;
+    }
+
+    .large-cursive-name{
+        font-size: 2.8rem;
+    }
+
+    .graduation-title{
+        font-size: 2rem;
+        letter-spacing: 3px;
+    }
+
+    .cursive-name{
+        font-size: 2.5rem;
+    }
+
+    .specialty-text{
+        font-size: 0.7rem;
+        letter-spacing: 1px;
+    }
+
+    .university-text{
+        font-size: 1rem;
+        letter-spacing: 2px;
+    }
+
+    .frase-celebre{
+        padding: 0;
+        font-size: 0.85rem;
+    }
+
+    .btn-gold{
+        width: 100%;
+        min-width: unset;
+        font-size: 0.8rem;
+        padding: 12px 15px;
+    }
+
+}
+
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <div class="main-container">
+        <div class="card-invitation" data-aos="fade-up" data-aos-duration="1500">
+            
+            <img src="img/logo4.png" alt="Emblema Académico" class="academic-logo" data-aos="zoom-in">
+
+            <p class="frase-celebre" data-aos="fade-up" data-aos-delay="400">
+                CON GRATITUD, ESFUERZO Y MUCHA DEDICACIÓN, HOY CELEBRO UNA DE LAS METAS MÁS IMPORTANTES DE MI VIDA.
+            </p>
+
+            <h1 class="large-cursive-name" data-aos="fade-up" data-aos-delay="600">Lesly Rivera</h1>
+            <p class="specialty-text" data-aos="fade-up" data-aos-delay="600">Licenciada en Idiomas con Especialidad en Turismo</p>
+
+            <div class="divider-gold"></div>
+
+            <p class="invitation-honor-text">Tiene el honor de invitarte a su</p>
+            <h2 class="graduation-title" data-aos="fade-up" data-aos-delay="800">Graduación</h2><br>
+            <p class="cursive-name" data-aos="fade-up" data-aos-delay="1000">Universitaria</p>
+
+            <div class="divider-gold" data-aos="fade-up" data-aos-delay="600"></div>
+
+            <div class="row mb-4" data-aos="fade-up" data-aos-delay="600">
+                <div class="col-12">
+                    <span class="info-label">Fecha y Hora</span>
+                    <p>JUEVES <span style="color:var(--dorado-brillante); font-weight:700;">4</span> DE JUNIO, 2026<br>6:00 PM</p>
+                </div>
+                <div class="col-12 mt-3" data-aos="fade-up" data-aos-delay="600">
+                    <span class="info-label">Recepción</span>
+                    <p>RESTAURANTE GOLD STREET</p>
+                    <a href="https://maps.app.goo.gl/DWTn1pBJizLmMtAx5" target="_blank" class="btn-gold">Ver Ubicación</a>
+                </div>
+            </div>
+
+            <div class="divider-gold" data-aos="fade-up" data-aos-delay="600"></div>
+
+            <div class="mb-4" data-aos="fade-up" data-aos-delay="600">
+                <span class="info-label" data-aos="fade-up" data-aos-delay="600">Sugerencia de Regalo</span>
+                <p style="font-size: 0.8rem; letter-spacing: 2px;" data-aos="fade-up" data-aos-delay="600">TU PRESENCIA ES MI MAYOR REGALO, PERO SI DESEAS TENER UN DETALLE:</p>
+                <p style="font-weight: 600; color:var(--dorado-brillante);">LLUVIA DE SOBRES ✉</p>
+            </div>
+
+            <div class="mt-5" data-aos="fade-up" data-aos-delay="600">
+                <p style="font-size: 0.8rem; letter-spacing: 2px;" data-aos="fade-up" data-aos-delay="600">SE HA RESERVADO ESPECIALMENTE PARA TI UN ESPACIO PARA</p>
+                <p style="color:var(--dorado-brillante); font-weight:600; font-size: 1rem;">3 PERSONAS</p><br></p>
+                <span class="info-label">¿Nos acompañas?</span>
+                <p style="font-size: 0.8rem; margin-bottom: 15px;">Por favor, confirmar antes del 25 de mayo</p>
+                
+                <a href="https://wa.me/50375329933?text=¡Hola%20Lesly!%20%F0%9F%8E%93%20Confirmo%20con%20mucha%20alegría%20mi%20asistencia%20a%20tu%20graduación." class="btn-gold" data-aos="fade-up" data-aos-delay="600">
+                    Confirmar por WhatsApp
+                </a>
+            </div>
+
+            <hr>
+            <p style="font-size: 0.7rem; letter-spacing: 2px;" data-aos="fade-up" data-aos-delay="600">EVENTO EXCLUSIVO PARA ADULTOS (NO SE PERMITEN NIÑOS)</p><br>
+
+             <p style="font-size: 0.7rem; letter-spacing: 2px;" data-aos="fade-up" data-aos-delay="600">GRACIAS POR ACOMPAÑARME A CELEBRAR UNO DE LOS LOGROS MÁS IMPORTANTES DE MI VIDA.</p>
+            <p class="cursive mt-5" data-aos="fade-up" data-aos-delay="600">¡Te esperamos!</p>
+
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        AOS.init({ once: true });
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 120, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#d4af37" },
+                "opacity": { "value": 0.5, "anim": { "enable": true, "speed": 1 } },
+                "size": { "value": 3, "random": true },
+                "move": { "enable": true, "speed": 2, "direction": "top", "out_mode": "out" }
+            }
+        });
+    </script>
+</body>
+</html>
